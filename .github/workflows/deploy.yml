@@ -36,8 +36,8 @@ env:
   BRONZE_BUCKET: insightflow-bronze
 
 jobs:
-  # Tests gate the deploy. Deploying a red build to the account running a
-  # 7-day evaluation is exactly the failure a pipeline exists to prevent.
+  # Tests gate the deploy. Deploying a red build to the account running
+  # the pipeline is exactly the failure a pipeline exists to prevent.
   test:
     uses: ./.github/workflows/tests.yml
 

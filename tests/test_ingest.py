@@ -91,6 +91,10 @@ def test_crm():
     # Pin the key cache so no test ever reaches for SSM. CI has no credentials,
     # and an unpinned cache would make every case pay a boto retry timeout.
     crm._signing_key_cache = ""
+    check("crm_ingest requires signatures by default", crm.REQUIRE_SIGNATURE is True)
+    # The cases below are about parsing and storage, so signatures are off
+    # until the signature section turns them back on.
+    crm.REQUIRE_SIGNATURE = False
     body = read_fixture("crm_event_created.json")
 
     # --- happy path: key derived from event_id, dt from payload date_created
@@ -229,6 +233,10 @@ def test_calendly():
         os.path.join(REPO_ROOT, "lambdas", "calendly_ingest", "lambda_function.py"),
     )
     cal._signing_key_cache = ""  # see test_crm
+    check("calendly_ingest requires signatures by default", cal.REQUIRE_SIGNATURE is True)
+    # The cases below are about parsing and storage, so signatures are off
+    # until the signature section turns them back on.
+    cal.REQUIRE_SIGNATURE = False
     body = read_fixture("calendly_invitee_created.json")
 
     fake = FakeS3()

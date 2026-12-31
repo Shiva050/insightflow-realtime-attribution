@@ -48,13 +48,15 @@ pip install boto3
 python3 tools/run_tests.py
 ```
 
-The suite has 270 checks and needs no AWS account. GitHub Actions runs it on every push to `main` and `dev`, and a deploy only starts if it passes. Athena can't run locally, so the SQL gets structural checks there and was run against real Athena separately.
+The suite has 272 checks and needs no AWS account. GitHub Actions runs it on every push to `main` and `dev`, and a deploy only starts if it passes. Athena can't run locally, so the SQL gets structural checks there and was run against real Athena separately.
 
 To send the same event five times at once against your own deployment, and confirm you get one file and one alert:
 
 ```bash
 python3 tools/replay.py --url https://YOUR_API/deploy/crm --repeat 5 --concurrent
 ```
+
+The webhooks reject unsigned requests by default. The replay tool does not sign its events, so set `REQUIRE_SIGNATURE=false` on a test deployment first, and take it off afterwards.
 
 ## Known gaps
 

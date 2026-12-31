@@ -24,8 +24,8 @@ Status legend: `[ ]` not created · `[x]` created and verified
 >
 > Still outstanding: `SLACK_WEBHOOK_URL` is unset on `insightflow-crm-enrich`
 > and `insightflow-owner-sweep`, so alerts are logged to CloudWatch rather than
-> posted. The signing keys are also unset, so webhook signatures are accepted
-> unverified — set both before connecting a live source.
+> posted. Both webhooks reject unsigned requests, so each signing key
+> has to be set before its source is connected.
 
 ---
 
@@ -112,7 +112,7 @@ Environment variables:
 |---|---|---|
 | `BRONZE_BUCKET` | `insightflow-bronze` | |
 | `CRM_PREFIX` | `crm/events` | |
-| `CLOSE_SIGNING_KEY` | *(unset)* | Unset ⇒ signature verification skipped, logs a WARNING each invocation. Set it once Close issues the key; no code change needed. |
+| `CLOSE_SIGNING_KEY` | *(unset)* | Unset ⇒ every request is rejected with 401. Set it once Close issues the key; no code change needed. |
 
 ---
 
