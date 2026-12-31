@@ -59,6 +59,7 @@ python3 tools/replay.py --url https://YOUR_API/deploy/crm --repeat 5 --concurren
 ## Known gaps
 
 - The Close and Calendly webhooks haven't been connected to live accounts.
+- Slack isn't connected yet. Alerts are written to CloudWatch instead of being posted.
 - I haven't published latency or cost figures.
 - Infrastructure is documented in [infra/console-setup.md](infra/console-setup.md) but not written as code.
 - The ingest role still uses `AmazonS3FullAccess` and should be narrowed.
