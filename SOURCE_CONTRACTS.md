@@ -89,8 +89,8 @@ disagreements**. Corrections are therefore possible but were not observed.
 
 ## Close CRM — webhook
 
-Not yet verified against live traffic: the subscription is created by the SMEs
-and had not been registered at the time of writing. Shape below is from the
+Not yet verified against live traffic: no live subscription
+had been registered at the time of writing. Shape below is from the
 requirement doc's sample payload.
 
 - API Gateway **REST** proxy event (carries `resource`, `httpMethod`,
@@ -146,7 +146,7 @@ Not yet verified against live traffic. Shape from the requirement doc's sample.
 - HMAC-SHA256, hex digest. The signing key is used as **raw UTF-8**, NOT
   hex-decoded — again unlike Close.
 - The `signing_key` is chosen by us and supplied when the subscription is
-  created, so it can be generated and stored before the SMEs register anything.
+  created, so it can be generated and stored before any subscription is registered.
 
 Confirmed from Calendly's published verification example. Calendly's docs site
 renders client-side and could not be fetched directly, so unlike the Close entry
@@ -261,7 +261,7 @@ Consequences for the cross-source funnel:
 - Media-quality metrics (plays, loads, play_rate per video per day) are
   unaffected and fully computable.
 
-**To re-check before the 7-day run:** whether any Wistia embed captures email
+**To re-check before relying on the funnel:** whether any Wistia embed captures email
 (a Turnstile form or a post-roll email gate). If none does, the funnel's video
-leg cannot populate, and that should be stated in the SME presentation as a
+leg cannot populate, and that should be stated openly as a
 source limitation rather than discovered in the dashboard.

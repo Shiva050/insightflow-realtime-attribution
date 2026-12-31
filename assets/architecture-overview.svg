@@ -2,7 +2,7 @@
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7C8B9A"/></marker></defs>
 <rect width="1796" height="667.5" fill="#12161C"/>
 <text x="40" y="46" font-family="Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#E8EDF2">InsightFlow — system context</text>
-<text x="40" y="68" font-family="Helvetica,Arial,sans-serif" font-size="11.5" fill="#93A1B0">AWS us-east-1 · account 995679261492 · Bronze/Silver/Gold medallion, Athena CTAS full rebuild</text>
+<text x="40" y="68" font-family="Helvetica,Arial,sans-serif" font-size="11.5" fill="#93A1B0">AWS us-east-1 · Bronze/Silver/Gold medallion, Athena CTAS full rebuild</text>
 <rect x="20" y="88" width="798" height="479.5" rx="12" fill="#E7157B" fill-opacity="0.05" stroke="#E7157B" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="5 4"/>
 <text x="32" y="105" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.1" fill="#E7157B">SOURCES  ·  INGEST</text>
 <rect x="872" y="88" width="242" height="479.5" rx="12" fill="#7AA116" fill-opacity="0.05" stroke="#7AA116" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="5 4"/>

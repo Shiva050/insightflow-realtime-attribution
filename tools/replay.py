@@ -2,7 +2,7 @@
 """
 Replay synthetic CRM webhooks at the deployed endpoint.
 
-Registration of the real Close and Calendly subscriptions is owned by the SMEs,
+Registration of the real Close and Calendly subscriptions is a manual step,
 so this exists to exercise the full path without it:
 
     API Gateway -> ingest Lambda -> S3 -> S3 notification -> SQS (10 min delay)
