@@ -11,21 +11,21 @@ transfer and latency).
 
 Status legend: `[ ]` not created · `[x]` created and verified
 
-> **Deployed 2026-07-26** into account `995679261492`, us-east-1. Everything
+> **Deployed 2026-07-26** to us-east-1. Everything
 > below exists and has been exercised against live data. Built by CLI rather
 > than clicked, so the commands are the record; this file remains the
 > description of intent and reasoning.
 >
 > **Live webhook endpoints:**
 > ```
-> POST https://wx13s08t9k.execute-api.us-east-1.amazonaws.com/deploy/crm
-> POST https://wx13s08t9k.execute-api.us-east-1.amazonaws.com/deploy/calendly
+> POST https://{api-id}.execute-api.us-east-1.amazonaws.com/deploy/crm
+> POST https://{api-id}.execute-api.us-east-1.amazonaws.com/deploy/calendly
 > ```
 >
 > Still outstanding: `SLACK_WEBHOOK_URL` is unset on `insightflow-crm-enrich`
 > and `insightflow-owner-sweep`, so alerts are logged to CloudWatch rather than
-> posted. The signing keys are also unset, so webhook signatures are accepted
-> unverified — set both before the seven-day evaluation window starts.
+> posted. Both webhooks reject unsigned requests, so each signing key
+> has to be set before its source is connected.
 
 ---
 
@@ -112,7 +112,7 @@ Environment variables:
 |---|---|---|
 | `BRONZE_BUCKET` | `insightflow-bronze` | |
 | `CRM_PREFIX` | `crm/events` | |
-| `CLOSE_SIGNING_KEY` | *(unset)* | Unset ⇒ signature verification skipped, logs a WARNING each invocation. Set it when the SME issues the key; no code change needed. |
+| `CLOSE_SIGNING_KEY` | *(unset)* | Unset ⇒ every request is rejected with 401. Set it once Close issues the key; no code change needed. |
 
 ---
 
@@ -133,7 +133,7 @@ Source: `lambdas/calendly_ingest/lambda_function.py`
 | `CALENDLY_CANCEL_PREFIX` | `calendly/cancellations` | `invitee.canceled` lands here — separate prefix so a cancellation cannot overwrite its own creation object |
 | `CALENDLY_SIGNING_KEY` | *(unset)* | Same behaviour as above. |
 
-When the SMEs create the subscription, ask for **both** `invitee.created` and
+When creating the subscription, ask for **both** `invitee.created` and
 `invitee.canceled` events. A cancellation we never receive cannot be
 reconstructed, and cancelled bookings left in the counts inflate every booking
 metric and flatter CPB.
@@ -152,14 +152,14 @@ The sample payload in the requirement doc shows a REST API (it carries
       `event['headers']` and `event['isBase64Encoded']`, which only exist in proxy mode
 - [ ] Deploy to stage: `deploy`
 
-Resulting URLs to hand to the SMEs:
+Resulting URLs:
 
 ```
 POST https://{api-id}.execute-api.us-east-1.amazonaws.com/deploy/crm
 POST https://{api-id}.execute-api.us-east-1.amazonaws.com/deploy/calendly
 ```
 
-- [x] Real api-id: **`wx13s08t9k`**
+- [x] API created (the ID is kept out of this public repo)
 
 ---
 

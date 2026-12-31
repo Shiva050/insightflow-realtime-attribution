@@ -220,7 +220,7 @@ def build():
     gw = (ORIGIN_X + 6 * CELL_W + ICON + 46) - gx
     gy, gh = ORIGIN_Y - 62, 6 * CELL_H + 40
     parts.append(cell(
-        "awscloud", "AWS Cloud — us-east-1 · account 995679261492",
+        "awscloud", "AWS Cloud — us-east-1",
         "points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],"
         "[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];"
         "outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;"

@@ -13,7 +13,7 @@ later update, which also breaks the 10-minute delay by making the delayed read
 pick up an update as if it were a creation.
 
 NOTE: this deviates from the spec's literal `crm_event_{lead_id}.json`.
-The deviation is deliberate and documented for SME review.
+The deviation is deliberate and documented in SOURCE_CONTRACTS.md.
 
 The dt= partition is derived from the payload's own date_created, never from
 wall-clock (S2). A retry therefore recomputes the identical key and overwrites
@@ -55,11 +55,9 @@ SIGNING_KEY_PARAM = os.environ.get(
 )
 CLOSE_SIGNING_KEY_ENV = os.environ.get("CLOSE_SIGNING_KEY", "")
 
-# Fail-closed switch. While the SMEs have not yet registered the subscription
-# there is no key to verify against, so an unset key is tolerated and logged
-# loudly. Set REQUIRE_SIGNATURE=true at registration: from then on a missing key
-# is a hard failure rather than a silent open door.
-REQUIRE_SIGNATURE = os.environ.get("REQUIRE_SIGNATURE", "").lower() == "true"
+# Fail closed: with no signing key configured, every request is rejected. Set
+# REQUIRE_SIGNATURE=false only to replay synthetic events in a test environment.
+REQUIRE_SIGNATURE = os.environ.get("REQUIRE_SIGNATURE", "true").lower() != "false"
 
 # Reject signatures older than this to blunt replay attacks.
 SIGNATURE_MAX_AGE_SECONDS = int(os.environ.get("SIGNATURE_MAX_AGE_SECONDS", "300"))
@@ -127,8 +125,8 @@ def verify_signature(headers, raw_body):
     Verify the Close webhook signature.
 
     Returns (ok, reason). With no signing key configured the result depends on
-    REQUIRE_SIGNATURE: tolerated (loudly) before the subscription exists, a hard
-    failure once it does.
+    REQUIRE_SIGNATURE: rejected by default, accepted (loudly) only when it is
+    explicitly set to false.
     """
     signing_key = get_signing_key()
 

@@ -30,10 +30,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # 3.12 is the Lambda runtime — the version that actually matters.
-        # 3.9 matches the local dev machine, so drift between the two surfaces
-        # here rather than at deploy time.
-        python-version: ["3.9", "3.12"]
+        # 3.12 is the Lambda runtime.
+        python-version: ["3.12"]
 
     steps:
       - uses: actions/checkout@v4

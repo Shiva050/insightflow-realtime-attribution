@@ -332,7 +332,7 @@ def overview():
 
     width = MARGIN_X + 6 * (BOX_W + COL_GAP) + 40
     return document(width, callout_y + 78, "InsightFlow — system context",
-                    "AWS us-east-1 · account 995679261492 · Bronze/Silver/Gold medallion, "
+                    "AWS us-east-1 · Bronze/Silver/Gold medallion, "
                     "Athena CTAS full rebuild", body)
 
 

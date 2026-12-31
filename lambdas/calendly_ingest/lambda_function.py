@@ -70,8 +70,8 @@ SIGNING_KEY_PARAM = os.environ.get(
 )
 CALENDLY_SIGNING_KEY_ENV = os.environ.get("CALENDLY_SIGNING_KEY", "")
 
-# See crm_ingest: tolerated before registration, hard failure after.
-REQUIRE_SIGNATURE = os.environ.get("REQUIRE_SIGNATURE", "").lower() == "true"
+# See crm_ingest: a missing key is rejected unless this is explicitly false.
+REQUIRE_SIGNATURE = os.environ.get("REQUIRE_SIGNATURE", "true").lower() != "false"
 
 SIGNATURE_MAX_AGE_SECONDS = int(os.environ.get("SIGNATURE_MAX_AGE_SECONDS", "300"))
 
@@ -160,8 +160,8 @@ def verify_signature(headers, raw_body):
     Verify the Calendly webhook signature.
 
     Returns (ok, reason). With no configured key the result depends on
-    REQUIRE_SIGNATURE: tolerated (loudly) before the subscription exists, a hard
-    failure once it does.
+    REQUIRE_SIGNATURE: rejected by default, accepted (loudly) only when it is
+    explicitly set to false.
     """
     signing_key = get_signing_key()
 
